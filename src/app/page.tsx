@@ -151,8 +151,8 @@ export default function Home() {
 
   // Form states
   const [activeTab, setActiveTab] = useState<"existing" | "new">("existing");
-  const [primaryColor, setPrimaryColor] = useState("#4648D4");
-  const [secondaryColor, setSecondaryColor] = useState("#10B981");
+  const [primaryColor, setPrimaryColor] = useState("#3741c8");
+  const [secondaryColor, setSecondaryColor] = useState("#91217d");
   const [selectedFont, setSelectedFont] = useState("Plus Jakarta Sans");
   const [brandDescription, setBrandDescription] = useState("");
   const [shapePreset, setShapePreset] = useState("soft");
@@ -427,7 +427,7 @@ export default function Home() {
               value={loginUsername}
               onChange={(e) => setLoginUsername(e.target.value)}
               placeholder="Ej: laura"
-              className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-700 placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-[#4648D4]/20 focus:border-[#4648D4] transition-all"
+              className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-700 placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-[#121224]/20 focus:border-[#121224] transition-all"
               onKeyDown={(e) => e.key === "Enter" && handleLogin()}
               autoFocus
             />
@@ -439,7 +439,7 @@ export default function Home() {
               value={loginPassword}
               onChange={(e) => setLoginPassword(e.target.value)}
               placeholder="••••••"
-              className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-700 placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-[#4648D4]/20 focus:border-[#4648D4] transition-all"
+              className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-700 placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-[#121224]/20 focus:border-[#121224] transition-all"
               onKeyDown={(e) => e.key === "Enter" && handleLogin()}
             />
           </div>
@@ -456,7 +456,7 @@ export default function Home() {
           <button
             type="button"
             onClick={handleLogin}
-            className="flex-1 px-4 py-2.5 text-sm font-bold text-white bg-[#4648D4] hover:bg-[#3538B2] rounded-xl transition-all shadow-lg shadow-[#4648D4]/25"
+            className="flex-1 px-4 py-2.5 text-sm font-bold text-white bg-[#121224] hover:bg-[#1d1d3a] rounded-xl transition-all shadow-lg shadow-[#121224]/25"
           >
             Entrar
           </button>
@@ -470,10 +470,10 @@ export default function Home() {
     return (
       <main className="min-h-screen w-full bg-gradient-to-br from-[#F3F3FF] via-white to-[#F3F3FF] flex items-center justify-center p-6 font-sans">
         <div className="text-center space-y-6 max-w-md w-full p-8 bg-white rounded-2xl shadow-xl shadow-slate-200/50 border border-gray-100 flex flex-col items-center">
-          <div className="w-16 h-16 bg-[#4648D4]/10 rounded-full flex items-center justify-center border border-[#4648D4]/20 mb-2 relative">
-            <div className="absolute inset-0 rounded-full border-2 border-[#4648D4] border-t-transparent animate-spin" />
+          <div className="w-16 h-16 bg-[#121224]/10 rounded-full flex items-center justify-center border border-[#121224]/20 mb-2 relative">
+            <div className="absolute inset-0 rounded-full border-2 border-[#121224] border-t-transparent animate-spin" />
             <svg
-              className="h-6 w-6 text-[#4648D4]"
+              className="h-6 w-6 text-[#121224]"
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
@@ -558,7 +558,7 @@ export default function Home() {
             {user ? (
               <div className="flex items-center gap-3">
                 <span className="text-sm text-gray-500">
-                  Hola, <strong className="text-[#4648D4]">{user.username}</strong>
+                  Hola, <strong className="text-[#121224]">{user.username}</strong>
                 </span>
                 <button
                   type="button"
@@ -572,7 +572,7 @@ export default function Home() {
               <button
                 type="button"
                 onClick={() => setShowLoginModal(true)}
-                className="px-4 py-2 text-sm font-semibold text-[#4648D4] bg-white border border-[#4648D4]/20 rounded-xl hover:bg-[#4648D4]/5 transition-all"
+                className="px-4 py-2 text-sm font-semibold text-[#121224] bg-white border border-[#121224]/20 rounded-xl hover:bg-[#121224]/5 transition-all"
               >
                 Iniciar sesión
               </button>
@@ -612,7 +612,7 @@ export default function Home() {
                   setSaveFeedback(null);
                   setIsSaveModalOpen(true);
                 }}
-                className="px-4 py-2.5 whitespace-nowrap border border-[#4648D4]/30 bg-white hover:bg-[#4648D4]/5 text-[#4648D4] text-sm font-semibold rounded-xl transition-all flex items-center gap-2 shadow-sm"
+                className="px-4 py-2.5 whitespace-nowrap border border-[#121224]/30 bg-white hover:bg-[#121224]/5 text-[#121224] text-sm font-semibold rounded-xl transition-all flex items-center gap-2 shadow-sm"
               >
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" />
@@ -625,7 +625,7 @@ export default function Home() {
                   onClick={() => {
                     document.getElementById("history-section")?.scrollIntoView({ behavior: "smooth" });
                   }}
-                  className="px-4 py-2.5 whitespace-nowrap border border-[#4648D4]/20 bg-[#4648D4]/5 hover:bg-[#4648D4]/10 text-[#4648D4] text-sm font-semibold rounded-xl transition-all flex items-center gap-2"
+                  className="px-4 py-2.5 whitespace-nowrap border border-[#121224]/20 bg-[#121224]/5 hover:bg-[#121224]/10 text-[#121224] text-sm font-semibold rounded-xl transition-all flex items-center gap-2"
                 >
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -638,7 +638,7 @@ export default function Home() {
                 onClick={() => {
                   document.getElementById("instructions-section")?.scrollIntoView({ behavior: "smooth" });
                 }}
-                className="px-4 py-2.5 whitespace-nowrap border border-[#4648D4]/20 bg-[#4648D4]/5 hover:bg-[#4648D4]/10 text-[#4648D4] text-sm font-semibold rounded-xl transition-all flex items-center gap-2"
+                className="px-4 py-2.5 whitespace-nowrap border border-[#121224]/20 bg-[#121224]/5 hover:bg-[#121224]/10 text-[#121224] text-sm font-semibold rounded-xl transition-all flex items-center gap-2"
               >
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -648,7 +648,7 @@ export default function Home() {
               <button
                 type="button"
                 onClick={handleExportJSON}
-                className="px-4 py-2.5 whitespace-nowrap bg-[#4648D4] hover:bg-[#393ab3] text-white text-sm font-semibold rounded-xl shadow-md shadow-[#4648D4]/10 transition-all flex items-center gap-2"
+                className="px-4 py-2.5 whitespace-nowrap bg-[#121224] hover:bg-[#1d1d3a] text-white text-sm font-semibold rounded-xl shadow-md shadow-[#121224]/10 transition-all flex items-center gap-2"
               >
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
@@ -1332,7 +1332,7 @@ export default function Home() {
 
             {/* Header */}
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#4648D4]/10 border border-[#4648D4]/20 text-[#4648D4] text-xs font-semibold tracking-wide uppercase mb-2">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#121224]/10 border border-[#121224]/20 text-[#121224] text-xs font-semibold tracking-wide uppercase mb-2">
                 <span>GUÍA DE USO</span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1E1E1E]">
@@ -1350,7 +1350,7 @@ export default function Home() {
               <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-xl shadow-slate-200/40 flex flex-col justify-between space-y-4">
                 <div className="space-y-3">
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-full bg-[#4648D4] text-white font-extrabold text-sm flex items-center justify-center shrink-0">
+                    <div className="w-8 h-8 rounded-full bg-[#121224] text-white font-extrabold text-sm flex items-center justify-center shrink-0">
                       1
                     </div>
                     <h3 className="text-base font-bold text-[#1E1E1E]">
@@ -1377,7 +1377,7 @@ export default function Home() {
               <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-xl shadow-slate-200/40 flex flex-col justify-between space-y-4">
                 <div className="space-y-3">
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-full bg-[#4648D4] text-white font-extrabold text-sm flex items-center justify-center shrink-0">
+                    <div className="w-8 h-8 rounded-full bg-[#121224] text-white font-extrabold text-sm flex items-center justify-center shrink-0">
                       2
                     </div>
                     <h3 className="text-base font-bold text-[#1E1E1E]">
@@ -1394,7 +1394,7 @@ export default function Home() {
                     href="https://www.figma.com/community/file/1661151496205629619"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#4648D4]/5 hover:bg-[#4648D4]/10 border border-[#4648D4]/20 text-[#4648D4] text-xs font-semibold rounded-xl transition-all"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#121224]/5 hover:bg-[#121224]/10 border border-[#121224]/20 text-[#121224] text-xs font-semibold rounded-xl transition-all"
                   >
                     <span>Abrir template en Figma Community</span>
                     <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -1408,7 +1408,7 @@ export default function Home() {
               <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-xl shadow-slate-200/40 flex flex-col justify-between space-y-4">
                 <div className="space-y-3">
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-full bg-[#4648D4] text-white font-extrabold text-sm flex items-center justify-center shrink-0">
+                    <div className="w-8 h-8 rounded-full bg-[#121224] text-white font-extrabold text-sm flex items-center justify-center shrink-0">
                       3
                     </div>
                     <h3 className="text-base font-bold text-[#1E1E1E]">
@@ -1425,7 +1425,7 @@ export default function Home() {
                     href="https://www.figma.com/community/plugin/1263743870981744253/design-tokens-manager"
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#4648D4]/5 hover:bg-[#4648D4]/10 border border-[#4648D4]/20 text-[#4648D4] text-xs font-semibold rounded-xl transition-all"
+                    className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#121224]/5 hover:bg-[#121224]/10 border border-[#121224]/20 text-[#121224] text-xs font-semibold rounded-xl transition-all"
                   >
                     <span>Ver plugin</span>
                     <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
@@ -1439,7 +1439,7 @@ export default function Home() {
               <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-xl shadow-slate-200/40 flex flex-col justify-between space-y-4">
                 <div className="space-y-3">
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-full bg-[#4648D4] text-white font-extrabold text-sm flex items-center justify-center shrink-0">
+                    <div className="w-8 h-8 rounded-full bg-[#121224] text-white font-extrabold text-sm flex items-center justify-center shrink-0">
                       4
                     </div>
                     <h3 className="text-base font-bold text-[#1E1E1E]">
@@ -1455,7 +1455,7 @@ export default function Home() {
               <div className="bg-white rounded-2xl p-6 border border-gray-100 shadow-xl shadow-slate-200/40 flex flex-col justify-between space-y-4">
                 <div className="space-y-3">
                   <div className="flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-full bg-[#4648D4] text-white font-extrabold text-sm flex items-center justify-center shrink-0">
+                    <div className="w-8 h-8 rounded-full bg-[#121224] text-white font-extrabold text-sm flex items-center justify-center shrink-0">
                       5
                     </div>
                     <h3 className="text-base font-bold text-[#1E1E1E]">
@@ -1464,7 +1464,7 @@ export default function Home() {
                   </div>
                   <p className="text-sm text-gray-600 leading-relaxed">
                     Seleccioná todos los textos del template (<strong>Cmd + A</strong>) y cambiá la fuente a{" "}
-                    <strong className="text-[#4648D4]">{tokens.typography.fontFamily.$value}</strong>.
+                    <strong className="text-[#121224]">{tokens.typography.fontFamily.$value}</strong>.
                     Los tamaños ya se ajustan solos con el import.
                   </p>
                 </div>
@@ -1487,7 +1487,7 @@ export default function Home() {
           {user && (
           <div id="history-section" className="pt-6 border-t border-gray-100 space-y-6">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#4648D4]/10 border border-[#4648D4]/20 text-[#4648D4] text-xs font-semibold tracking-wide uppercase mb-2">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#121224]/10 border border-[#121224]/20 text-[#121224] text-xs font-semibold tracking-wide uppercase mb-2">
                 <span>HISTORIAL DE PROYECTOS</span>
               </div>
               <h2 className="text-2xl sm:text-3xl font-extrabold text-[#1E1E1E]">
@@ -1559,7 +1559,7 @@ export default function Home() {
                         <button
                           type="button"
                           onClick={() => handleExportProjectJSON(proj.tokens)}
-                          className="w-full py-2.5 bg-[#4648D4] hover:bg-[#393ab3] text-white text-xs font-semibold rounded-xl transition-all flex items-center justify-center gap-2 shadow-md shadow-[#4648D4]/10"
+                          className="w-full py-2.5 bg-[#121224] hover:bg-[#1d1d3a] text-white text-xs font-semibold rounded-xl transition-all flex items-center justify-center gap-2 shadow-md shadow-[#121224]/10"
                         >
                           <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                             <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
@@ -1608,7 +1608,7 @@ export default function Home() {
                     value={saveProjectName}
                     onChange={(e) => setSaveProjectName(e.target.value)}
                     placeholder="Ej: E-commerce Marca Principal..."
-                    className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#4648D4]/20 focus:border-[#4648D4] transition-all"
+                    className="w-full bg-white border border-gray-200 rounded-xl px-4 py-3 text-sm text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#121224]/20 focus:border-[#121224] transition-all"
                   />
                 </div>
 
@@ -1634,7 +1634,7 @@ export default function Home() {
                   <button
                     type="submit"
                     disabled={isSaving || !saveProjectName.trim()}
-                    className="px-5 py-2.5 bg-[#4648D4] hover:bg-[#393ab3] disabled:opacity-50 text-white text-sm font-semibold rounded-xl shadow-md shadow-[#4648D4]/10 transition-all flex items-center gap-2"
+                    className="px-5 py-2.5 bg-[#121224] hover:bg-[#1d1d3a] disabled:opacity-50 text-white text-sm font-semibold rounded-xl shadow-md shadow-[#121224]/10 transition-all flex items-center gap-2"
                   >
                     {isSaving ? (
                       <>
@@ -1663,7 +1663,7 @@ export default function Home() {
           {user ? (
             <div className="flex items-center gap-3">
               <span className="text-sm text-gray-500">
-                Hola, <strong className="text-[#4648D4]">{user.username}</strong>
+                Hola, <strong className="text-[#121224]">{user.username}</strong>
               </span>
               <button
                 type="button"
@@ -1677,7 +1677,7 @@ export default function Home() {
             <button
               type="button"
               onClick={() => setShowLoginModal(true)}
-              className="px-4 py-2 text-sm font-semibold text-[#4648D4] bg-white border border-[#4648D4]/20 rounded-xl hover:bg-[#4648D4]/5 transition-all"
+              className="px-4 py-2 text-sm font-semibold text-[#121224] bg-white border border-[#121224]/20 rounded-xl hover:bg-[#121224]/5 transition-all"
             >
               Iniciar sesión
             </button>
@@ -1685,8 +1685,8 @@ export default function Home() {
         </div>
         {/* Logo and Intro Header */}
         <div className="text-center space-y-2 mb-2">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#4648D4]/10 border border-[#4648D4]/20 text-[#4648D4] text-xs font-semibold tracking-wide uppercase">
-            <span>✨ Generador de Design Systems con IA</span>
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full border border-[#121224]/20 text-[#121224] text-xs font-semibold tracking-wide uppercase">
+            <span>Generador de Design Systems con IA</span>
           </div>
           <h1 className="text-4xl font-extrabold tracking-tight text-[#1E1E1E] sm:text-5xl">
             Design Gen
@@ -1705,7 +1705,7 @@ export default function Home() {
               type="button"
               onClick={() => setActiveTab("existing")}
               className={`flex-1 py-4 text-sm font-semibold transition-all border-b-2 outline-none ${activeTab === "existing"
-                ? "border-[#4648D4] text-[#4648D4] bg-white"
+                ? "border-[#121224] text-[#121224] bg-white"
                 : "border-transparent text-gray-400 hover:text-gray-600 hover:bg-gray-50/30"
                 }`}
             >
@@ -1715,7 +1715,7 @@ export default function Home() {
               type="button"
               onClick={() => setActiveTab("new")}
               className={`flex-1 py-4 text-sm font-semibold transition-all border-b-2 outline-none ${activeTab === "new"
-                ? "border-[#4648D4] text-[#4648D4] bg-white"
+                ? "border-[#121224] text-[#121224] bg-white"
                 : "border-transparent text-gray-400 hover:text-gray-600 hover:bg-gray-50/30"
                 }`}
             >
@@ -1753,8 +1753,8 @@ export default function Home() {
                         type="text"
                         value={primaryColor}
                         onChange={(e) => setPrimaryColor(e.target.value)}
-                        className="w-full bg-white border border-gray-200 rounded-lg px-3 py-2 text-sm font-mono text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#4648D4]/20 focus:border-[#4648D4] transition-all"
-                        placeholder="#4648D4"
+                        className="w-full bg-white border border-gray-200 rounded-lg px-3 py-2 text-sm font-mono text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#121224]/20 focus:border-[#121224] transition-all"
+                        placeholder="#3741c8"
                       />
                     </div>
                     <ContrastIndicator color={primaryColor} />
@@ -1781,8 +1781,8 @@ export default function Home() {
                         type="text"
                         value={secondaryColor}
                         onChange={(e) => setSecondaryColor(e.target.value)}
-                        className="w-full bg-white border border-gray-200 rounded-lg px-3 py-2 text-sm font-mono text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#4648D4]/20 focus:border-[#4648D4] transition-all"
-                        placeholder="#10B981"
+                        className="w-full bg-white border border-gray-200 rounded-lg px-3 py-2 text-sm font-mono text-gray-700 focus:outline-none focus:ring-2 focus:ring-[#121224]/20 focus:border-[#121224] transition-all"
+                        placeholder="#91217d"
                       />
                     </div>
                     <ContrastIndicator color={secondaryColor} />
@@ -1797,7 +1797,7 @@ export default function Home() {
                   </label>
                   <div className="relative">
                     <div
-                      className="w-full bg-white border border-gray-200 rounded-lg px-3 py-2.5 text-sm text-gray-700 cursor-pointer flex items-center justify-between focus-within:ring-2 focus-within:ring-[#4648D4]/20 focus-within:border-[#4648D4] transition-all"
+                      className="w-full bg-white border border-gray-200 rounded-lg px-3 py-2.5 text-sm text-gray-700 cursor-pointer flex items-center justify-between focus-within:ring-2 focus-within:ring-[#121224]/20 focus-within:border-[#121224] transition-all"
                       onClick={() => setShowFontDropdown(!showFontDropdown)}
                     >
                       <span style={{ fontFamily: selectedFont }} className="font-medium">
@@ -1822,7 +1822,7 @@ export default function Home() {
                             value={fontSearch}
                             onChange={(e) => setFontSearch(e.target.value)}
                             placeholder="Buscar fuente..."
-                            className="w-full bg-gray-50 border border-gray-100 rounded-lg px-3 py-2 text-sm text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#4648D4]/30 focus:border-[#4648D4]/30"
+                            className="w-full bg-gray-50 border border-gray-100 rounded-lg px-3 py-2 text-sm text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-1 focus:ring-[#121224]/30 focus:border-[#121224]/30"
                             autoFocus
                           />
                         </div>
@@ -1839,13 +1839,13 @@ export default function Home() {
                                   setFontSearch("");
                                 }}
                                 className={`w-full text-left px-3 py-2.5 text-sm transition-colors flex items-center justify-between ${selectedFont === font
-                                  ? "bg-[#4648D4]/5 text-[#4648D4] font-semibold"
+                                  ? "bg-[#121224]/5 text-[#121224] font-semibold"
                                   : "text-gray-700 hover:bg-gray-50"
                                   }`}
                               >
                                 <span style={{ fontFamily: font }}>{font}</span>
                                 {selectedFont === font && (
-                                  <svg className="w-4 h-4 text-[#4648D4]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                                  <svg className="w-4 h-4 text-[#121224]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                                     <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
                                   </svg>
                                 )}
@@ -1880,7 +1880,7 @@ export default function Home() {
                   value={brandDescription}
                   onChange={(e) => setBrandDescription(e.target.value)}
                   placeholder="Describe la personalidad de tu marca, industria y audiencia objetivo (ej. 'Agencia creativa de tecnología dirigida a startups jóvenes, moderna, audaz y con un tono amigable...')"
-                  className="w-full bg-white border border-gray-200 rounded-lg p-3 text-sm text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#4648D4]/20 focus:border-[#4648D4] transition-all resize-none"
+                  className="w-full bg-white border border-gray-200 rounded-lg p-3 text-sm text-gray-700 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-[#121224]/20 focus:border-[#121224] transition-all resize-none"
                   required
                 />
               </div>
@@ -1901,7 +1901,7 @@ export default function Home() {
                       type="button"
                       onClick={() => setShapePreset(preset.id)}
                       className={`flex flex-col items-center justify-between p-2.5 border-2 rounded-xl transition-all outline-none duration-200 select-none ${isSelected
-                        ? "border-[#4648D4] bg-[#4648D4]/5 ring-1 ring-[#4648D4]/30"
+                        ? "border-[#121224] bg-[#121224]/5 ring-1 ring-[#121224]/30"
                         : "border-gray-100 hover:border-gray-200 bg-white hover:bg-gray-50/50"
                         }`}
                     >
@@ -1926,7 +1926,7 @@ export default function Home() {
             {/* Submit Button */}
             <button
               type="submit"
-              className="w-full py-3.5 px-6 bg-[#4648D4] hover:bg-[#393ab3] text-white text-sm font-semibold rounded-xl transition-all duration-200 shadow-md shadow-[#4648D4]/20 hover:shadow-lg hover:shadow-[#4648D4]/30 active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-[#4648D4] focus:ring-offset-2 flex items-center justify-center gap-2 mt-4"
+              className="w-full py-3.5 px-6 bg-[#121224] hover:bg-[#1d1d3a] text-white text-sm font-semibold rounded-xl transition-all duration-200 shadow-md shadow-[#121224]/20 hover:shadow-lg hover:shadow-[#121224]/30 active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-[#121224] focus:ring-offset-2 flex items-center justify-center gap-2 mt-4"
             >
               <span>Generar Sistema</span>
               <svg

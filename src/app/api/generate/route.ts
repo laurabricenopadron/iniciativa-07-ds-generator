@@ -23,8 +23,8 @@ function generateMockTokens(
   const radius = SHAPE_PRESETS[selectedPreset] || SHAPE_PRESETS.soft;
 
   // Set default values if we are doing a "Marca nueva"
-  let primary = primaryColor || "#4648D4";
-  let secondary = secondaryColor || "#10B981";
+  let primary = primaryColor || "#3741c8";
+  let secondary = secondaryColor || "#91217d";
   let font = fontFamily || "Plus Jakarta Sans";
 
   if (tipo === "Marca Nueva") {
