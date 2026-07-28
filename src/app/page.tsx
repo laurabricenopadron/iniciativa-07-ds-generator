@@ -158,7 +158,12 @@ export default function Home() {
   const [shapePreset, setShapePreset] = useState("soft");
   const [fontSearch, setFontSearch] = useState("");
   const [showFontDropdown, setShowFontDropdown] = useState(false);
-
+  // Auth states
+  const [user, setUser] = useState<{ id: number; username: string } | null>(null);
+  const [showLoginModal, setShowLoginModal] = useState(false);
+  const [loginUsername, setLoginUsername] = useState("");
+  const [loginPassword, setLoginPassword] = useState("");
+  const [loginError, setLoginError] = useState("");
   // Output design system state
   const [tokens, setTokens] = useState<DesignSystemTokens | null>(null);
   const [contrastReport, setContrastReport] = useState<ContrastReport | null>(null);
@@ -185,6 +190,55 @@ export default function Home() {
       console.error("Error al obtener el historial de proyectos:", err);
     } finally {
       setIsLoadingProjects(false);
+    }
+  };
+  // Check if user is logged in on mount
+  useEffect(() => {
+    const checkAuth = async () => {
+      try {
+        const res = await fetch("/api/auth/me");
+        const data = await res.json();
+        if (data.success && data.user) {
+          setUser(data.user);
+        }
+      } catch (err) {
+        console.error("Auth check failed:", err);
+      }
+    };
+    checkAuth();
+  }, []);
+
+  const handleLogin = async () => {
+    setLoginError("");
+    try {
+      const res = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ username: loginUsername, password: loginPassword }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setUser(data.user);
+        setShowLoginModal(false);
+        setLoginUsername("");
+        setLoginPassword("");
+        setLoginError("");
+        fetchProjects();
+      } else {
+        setLoginError(data.error || "Error al iniciar sesión");
+      }
+    } catch (err) {
+      setLoginError("Error de conexión");
+    }
+  };
+
+  const handleLogout = async () => {
+    try {
+      await fetch("/api/auth/logout", { method: "POST" });
+      setUser(null);
+      setSavedProjects([]);
+    } catch (err) {
+      console.error("Logout error:", err);
     }
   };
   useEffect(() => {
@@ -1495,7 +1549,31 @@ export default function Home() {
   return (
     <main className="min-h-screen w-full bg-gradient-to-br from-[#F3F3FF] via-white to-[#F3F3FF] flex items-center justify-center p-4 sm:p-8 font-sans">
       <div className="max-w-xl w-full flex flex-col items-center gap-6">
-
+        {/* Auth Button */}
+        <div className="w-full flex justify-end">
+          {user ? (
+            <div className="flex items-center gap-3">
+              <span className="text-sm text-gray-500">
+                Hola, <strong className="text-[#4648D4]">{user.username}</strong>
+              </span>
+              <button
+                type="button"
+                onClick={handleLogout}
+                className="text-xs text-gray-400 hover:text-gray-600 transition-colors font-medium"
+              >
+                Cerrar sesión
+              </button>
+            </div>
+          ) : (
+            <button
+              type="button"
+              onClick={() => setShowLoginModal(true)}
+              className="px-4 py-2 text-sm font-semibold text-[#4648D4] bg-white border border-[#4648D4]/20 rounded-xl hover:bg-[#4648D4]/5 transition-all"
+            >
+              Iniciar sesión
+            </button>
+          )}
+        </div>
         {/* Logo and Intro Header */}
         <div className="text-center space-y-2 mb-2">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#4648D4]/10 border border-[#4648D4]/20 text-[#4648D4] text-xs font-semibold tracking-wide uppercase">
@@ -1508,7 +1586,66 @@ export default function Home() {
             Crea una paleta semántica, escala tipográfica y componentes exportables a Figma alineados con tu marca.
           </p>
         </div>
+        {/* Login Modal */}
+        {showLoginModal && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm">
+            <div className="bg-white rounded-2xl shadow-2xl border border-gray-100 p-8 w-full max-w-sm mx-4 space-y-5">
+              <div className="text-center space-y-1">
+                <h2 className="text-xl font-bold text-[#1E1E1E]">Iniciar sesión</h2>
+                <p className="text-sm text-gray-400">Accedé para guardar tus design systems</p>
+              </div>
 
+              {loginError && (
+                <div className="bg-red-50 border border-red-200 text-red-600 text-sm px-4 py-2.5 rounded-xl text-center font-medium">
+                  {loginError}
+                </div>
+              )}
+
+              <div className="space-y-3">
+                <div>
+                  <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5">Usuario</label>
+                  <input
+                    type="text"
+                    value={loginUsername}
+                    onChange={(e) => setLoginUsername(e.target.value)}
+                    placeholder="Ej: laura"
+                    className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-700 placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-[#4648D4]/20 focus:border-[#4648D4] transition-all"
+                    onKeyDown={(e) => e.key === "Enter" && handleLogin()}
+                    autoFocus
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5">Contraseña</label>
+                  <input
+                    type="password"
+                    value={loginPassword}
+                    onChange={(e) => setLoginPassword(e.target.value)}
+                    placeholder="••••••"
+                    className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-700 placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-[#4648D4]/20 focus:border-[#4648D4] transition-all"
+                    onKeyDown={(e) => e.key === "Enter" && handleLogin()}
+                  />
+                </div>
+              </div>
+
+              <div className="flex gap-3">
+                <button
+                  type="button"
+                  onClick={() => { setShowLoginModal(false); setLoginError(""); }}
+                  className="flex-1 px-4 py-2.5 text-sm font-semibold text-gray-500 bg-gray-50 hover:bg-gray-100 rounded-xl transition-all"
+                >
+                  Cancelar
+                </button>
+                <button
+                  type="button"
+                  onClick={handleLogin}
+                  className="flex-1 px-4 py-2.5 text-sm font-bold text-white bg-[#4648D4] hover:bg-[#3538B2] rounded-xl transition-all shadow-lg shadow-[#4648D4]/25"
+                >
+                  Entrar
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
         {/* Central Card */}
         <div className="bg-white rounded-2xl shadow-xl shadow-slate-200/60 border border-gray-100 w-full overflow-hidden transition-all duration-300 hover:shadow-2xl hover:shadow-slate-200/80">
 
