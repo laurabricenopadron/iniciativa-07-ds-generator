@@ -1,22 +1,14 @@
 import { NextRequest, NextResponse } from "next/server";
+import { getSessionUser } from "@/lib/session";
 
 export const dynamic = "force-dynamic";
 
 export async function GET(req: NextRequest) {
-  try {
-    const sessionCookie = req.cookies.get("session");
+  const user = getSessionUser(req);
 
-    if (!sessionCookie) {
-      return NextResponse.json({ success: false, user: null });
-    }
-
-    const user = JSON.parse(sessionCookie.value);
-
-    return NextResponse.json({
-      success: true,
-      user: { id: user.id, username: user.username },
-    });
-  } catch (error) {
+  if (!user) {
     return NextResponse.json({ success: false, user: null });
   }
+
+  return NextResponse.json({ success: true, user });
 }

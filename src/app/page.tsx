@@ -185,9 +185,12 @@ export default function Home() {
       const data = await res.json();
       if (data.success && Array.isArray(data.projects)) {
         setSavedProjects(data.projects);
+      } else {
+        setSavedProjects([]);
       }
     } catch (err) {
       console.error("Error al obtener el historial de proyectos:", err);
+      setSavedProjects([]);
     } finally {
       setIsLoadingProjects(false);
     }
@@ -223,11 +226,10 @@ export default function Home() {
         setLoginUsername("");
         setLoginPassword("");
         setLoginError("");
-        fetchProjects();
       } else {
         setLoginError(data.error || "Error al iniciar sesión");
       }
-    } catch (err) {
+    } catch {
       setLoginError("Error de conexión");
     }
   };
@@ -248,10 +250,10 @@ export default function Home() {
     font.toLowerCase().includes(fontSearch.toLowerCase())
   );
   useEffect(() => {
-    if (screen === "results") {
+    if (screen === "results" && user) {
       fetchProjects();
     }
-  }, [screen]);
+  }, [screen, user]);
 
   useEffect(() => {
     const handleClickOutside = (e: MouseEvent) => {
@@ -269,6 +271,12 @@ export default function Home() {
   const handleSaveProject = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!saveProjectName.trim() || !tokens) return;
+
+    if (!user) {
+      setIsSaveModalOpen(false);
+      setShowLoginModal(true);
+      return;
+    }
 
     setIsSaving(true);
     setSaveFeedback(null);
@@ -302,6 +310,11 @@ export default function Home() {
           setIsSaveModalOpen(false);
           setSaveProjectName("");
         }, 1500);
+      } else if (response.status === 401) {
+        setUser(null);
+        setSavedProjects([]);
+        setIsSaveModalOpen(false);
+        setShowLoginModal(true);
       } else {
         setSaveFeedback({ type: "error", message: data.error || "Error al guardar el proyecto." });
       }
@@ -391,6 +404,66 @@ export default function Home() {
     setTokens(null);
     setContrastReport(null);
   };
+
+  const loginModal = showLoginModal ? (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm">
+      <div className="bg-white rounded-2xl shadow-2xl border border-gray-100 p-8 w-full max-w-sm mx-4 space-y-5">
+        <div className="text-center space-y-1">
+          <h2 className="text-xl font-bold text-[#1E1E1E]">Iniciar sesión</h2>
+          <p className="text-sm text-gray-400">Accedé para guardar tus design systems</p>
+        </div>
+
+        {loginError && (
+          <div className="bg-red-50 border border-red-200 text-red-600 text-sm px-4 py-2.5 rounded-xl text-center font-medium">
+            {loginError}
+          </div>
+        )}
+
+        <div className="space-y-3">
+          <div>
+            <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5">Usuario</label>
+            <input
+              type="text"
+              value={loginUsername}
+              onChange={(e) => setLoginUsername(e.target.value)}
+              placeholder="Ej: laura"
+              className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-700 placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-[#4648D4]/20 focus:border-[#4648D4] transition-all"
+              onKeyDown={(e) => e.key === "Enter" && handleLogin()}
+              autoFocus
+            />
+          </div>
+          <div>
+            <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5">Contraseña</label>
+            <input
+              type="password"
+              value={loginPassword}
+              onChange={(e) => setLoginPassword(e.target.value)}
+              placeholder="••••••"
+              className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-700 placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-[#4648D4]/20 focus:border-[#4648D4] transition-all"
+              onKeyDown={(e) => e.key === "Enter" && handleLogin()}
+            />
+          </div>
+        </div>
+
+        <div className="flex gap-3">
+          <button
+            type="button"
+            onClick={() => { setShowLoginModal(false); setLoginError(""); }}
+            className="flex-1 px-4 py-2.5 text-sm font-semibold text-gray-500 bg-gray-50 hover:bg-gray-100 rounded-xl transition-all"
+          >
+            Cancelar
+          </button>
+          <button
+            type="button"
+            onClick={handleLogin}
+            className="flex-1 px-4 py-2.5 text-sm font-bold text-white bg-[#4648D4] hover:bg-[#3538B2] rounded-xl transition-all shadow-lg shadow-[#4648D4]/25"
+          >
+            Entrar
+          </button>
+        </div>
+      </div>
+    </div>
+  ) : null;
 
   // RENDER: Loading screen
   if (screen === "loading") {
@@ -532,6 +605,10 @@ export default function Home() {
               <button
                 type="button"
                 onClick={() => {
+                  if (!user) {
+                    setShowLoginModal(true);
+                    return;
+                  }
                   setSaveFeedback(null);
                   setIsSaveModalOpen(true);
                 }}
@@ -542,18 +619,20 @@ export default function Home() {
                 </svg>
                 <span>Guardar proyecto</span>
               </button>
-              <button
-                type="button"
-                onClick={() => {
-                  document.getElementById("history-section")?.scrollIntoView({ behavior: "smooth" });
-                }}
-                className="px-4 py-2.5 whitespace-nowrap border border-[#4648D4]/20 bg-[#4648D4]/5 hover:bg-[#4648D4]/10 text-[#4648D4] text-sm font-semibold rounded-xl transition-all flex items-center gap-2"
-              >
-                <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-                <span>Historial</span>
-              </button>
+              {user && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    document.getElementById("history-section")?.scrollIntoView({ behavior: "smooth" });
+                  }}
+                  className="px-4 py-2.5 whitespace-nowrap border border-[#4648D4]/20 bg-[#4648D4]/5 hover:bg-[#4648D4]/10 text-[#4648D4] text-sm font-semibold rounded-xl transition-all flex items-center gap-2"
+                >
+                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  <span>Historial</span>
+                </button>
+              )}
               <button
                 type="button"
                 onClick={() => {
@@ -1405,6 +1484,7 @@ export default function Home() {
           </div>
 
           {/* History Section */}
+          {user && (
           <div id="history-section" className="pt-6 border-t border-gray-100 space-y-6">
             <div>
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#4648D4]/10 border border-[#4648D4]/20 text-[#4648D4] text-xs font-semibold tracking-wide uppercase mb-2">
@@ -1414,7 +1494,7 @@ export default function Home() {
                 Proyectos Guardados
               </h2>
               <p className="text-gray-500 text-sm mt-1">
-                Consulta y descarga los sistemas de diseño guardados anteriormente.
+                Consultá y descargá los sistemas de diseño que guardaste con tu cuenta.
               </p>
             </div>
 
@@ -1493,8 +1573,11 @@ export default function Home() {
               </div>
             )}
           </div>
+          )}
 
         </div>
+
+        {loginModal}
 
         {/* Modal de Guardar Proyecto */}
         {isSaveModalOpen && (
@@ -1573,10 +1656,10 @@ export default function Home() {
 
   // RENDER: Inputs Form (landing page default)
   return (
-    <main className="min-h-screen w-full bg-gradient-to-br from-[#F3F3FF] via-white to-[#F3F3FF] flex items-center justify-center p-4 sm:p-8 font-sans">
+    <main className="relative min-h-screen w-full bg-gradient-to-br from-[#F3F3FF] via-white to-[#F3F3FF] flex items-center justify-center p-4 sm:p-8 font-sans">
       <div className="max-w-xl w-full flex flex-col items-center gap-6">
-        {/* Auth Button */}
-        <div className="w-full flex justify-end">
+        {/* Auth Button — anclado al borde de la pantalla en desktop, en flujo en mobile */}
+        <div className="w-full flex justify-end sm:absolute sm:top-8 sm:right-8 sm:w-auto sm:z-10">
           {user ? (
             <div className="flex items-center gap-3">
               <span className="text-sm text-gray-500">
@@ -1612,66 +1695,7 @@ export default function Home() {
             Crea una paleta semántica, escala tipográfica y componentes exportables a Figma alineados con tu marca.
           </p>
         </div>
-        {/* Login Modal */}
-        {showLoginModal && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm">
-            <div className="bg-white rounded-2xl shadow-2xl border border-gray-100 p-8 w-full max-w-sm mx-4 space-y-5">
-              <div className="text-center space-y-1">
-                <h2 className="text-xl font-bold text-[#1E1E1E]">Iniciar sesión</h2>
-                <p className="text-sm text-gray-400">Accedé para guardar tus design systems</p>
-              </div>
-
-              {loginError && (
-                <div className="bg-red-50 border border-red-200 text-red-600 text-sm px-4 py-2.5 rounded-xl text-center font-medium">
-                  {loginError}
-                </div>
-              )}
-
-              <div className="space-y-3">
-                <div>
-                  <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5">Usuario</label>
-                  <input
-                    type="text"
-                    value={loginUsername}
-                    onChange={(e) => setLoginUsername(e.target.value)}
-                    placeholder="Ej: laura"
-                    className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-700 placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-[#4648D4]/20 focus:border-[#4648D4] transition-all"
-                    onKeyDown={(e) => e.key === "Enter" && handleLogin()}
-                    autoFocus
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1.5">Contraseña</label>
-                  <input
-                    type="password"
-                    value={loginPassword}
-                    onChange={(e) => setLoginPassword(e.target.value)}
-                    placeholder="••••••"
-                    className="w-full bg-gray-50 border border-gray-200 rounded-xl px-4 py-2.5 text-sm text-gray-700 placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-[#4648D4]/20 focus:border-[#4648D4] transition-all"
-                    onKeyDown={(e) => e.key === "Enter" && handleLogin()}
-                  />
-                </div>
-              </div>
-
-              <div className="flex gap-3">
-                <button
-                  type="button"
-                  onClick={() => { setShowLoginModal(false); setLoginError(""); }}
-                  className="flex-1 px-4 py-2.5 text-sm font-semibold text-gray-500 bg-gray-50 hover:bg-gray-100 rounded-xl transition-all"
-                >
-                  Cancelar
-                </button>
-                <button
-                  type="button"
-                  onClick={handleLogin}
-                  className="flex-1 px-4 py-2.5 text-sm font-bold text-white bg-[#4648D4] hover:bg-[#3538B2] rounded-xl transition-all shadow-lg shadow-[#4648D4]/25"
-                >
-                  Entrar
-                </button>
-              </div>
-            </div>
-          </div>
-        )}
+        {loginModal}
         {/* Central Card */}
         <div className="bg-white rounded-2xl shadow-xl shadow-slate-200/60 border border-gray-100 w-full overflow-hidden transition-all duration-300 hover:shadow-2xl hover:shadow-slate-200/80">
 

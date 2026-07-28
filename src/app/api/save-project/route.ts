@@ -1,8 +1,18 @@
-import { NextResponse } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 import pool from "@/lib/db";
+import { getSessionUser } from "@/lib/session";
 
-export async function POST(req: Request) {
+export async function POST(req: NextRequest) {
   try {
+    const user = getSessionUser(req);
+
+    if (!user) {
+      return NextResponse.json(
+        { success: false, error: "Iniciá sesión para guardar proyectos." },
+        { status: 401 }
+      );
+    }
+
     const body = await req.json();
     const { project_name, brand_inputs, tokens } = body;
 
@@ -21,8 +31,8 @@ export async function POST(req: Request) {
     }
 
     const query = `
-      INSERT INTO design_systems (project_name, brand_inputs, tokens)
-      VALUES ($1, $2, $3)
+      INSERT INTO design_systems (project_name, brand_inputs, tokens, user_id)
+      VALUES ($1, $2, $3, $4)
       RETURNING id, created_at;
     `;
 
@@ -30,6 +40,7 @@ export async function POST(req: Request) {
       project_name.trim(),
       JSON.stringify(brand_inputs),
       JSON.stringify(tokens),
+      user.id,
     ];
 
     const result = await pool.query(query, values);
