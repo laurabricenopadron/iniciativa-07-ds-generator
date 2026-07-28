@@ -474,11 +474,37 @@ export default function Home() {
       { name: "neutral.400", token: tokens.color.neutral["400"], label: "Gris 400" },
       { name: "neutral.500", token: tokens.color.neutral["500"], label: "Gris 500" },
     ];
+  return (
 
-    return (
       <main className="min-h-screen w-full bg-gradient-to-br from-[#F3F3FF] via-white to-[#F3F3FF] py-8 px-4 sm:px-8 font-sans">
         <div className="max-w-6xl mx-auto space-y-8">
 
+
+          {/* Auth Status */}
+          <div className="flex justify-end">
+            {user ? (
+              <div className="flex items-center gap-3">
+                <span className="text-sm text-gray-500">
+                  Hola, <strong className="text-[#4648D4]">{user.username}</strong>
+                </span>
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  className="text-xs text-gray-400 hover:text-gray-600 transition-colors font-medium"
+                >
+                  Cerrar sesión
+                </button>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setShowLoginModal(true)}
+                className="px-4 py-2 text-sm font-semibold text-[#4648D4] bg-white border border-[#4648D4]/20 rounded-xl hover:bg-[#4648D4]/5 transition-all"
+              >
+                Iniciar sesión
+              </button>
+            )}
+          </div>
           {/* Header Action Bar */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gray-100 pb-6">
             <div>
