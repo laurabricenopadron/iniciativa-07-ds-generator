@@ -572,7 +572,7 @@ export default function Home() {
               <button
                 type="button"
                 onClick={() => setShowLoginModal(true)}
-                className="px-4 py-2 text-sm font-semibold text-[#121224] bg-white border border-[#121224]/20 rounded-xl hover:bg-[#121224]/5 transition-all"
+                className="px-4 py-2 text-sm font-semibold text-[#121224] bg-transparent border-[1.5px] border-[#121224] rounded-xl hover:bg-[#121224]/5 transition-all"
               >
                 Iniciar sesión
               </button>
@@ -598,7 +598,7 @@ export default function Home() {
               <button
                 type="button"
                 onClick={handleReset}
-                className="px-4 py-2.5 whitespace-nowrap border border-gray-200 bg-white hover:bg-gray-50 text-gray-700 text-sm font-semibold rounded-xl transition-all"
+                className="px-4 py-2.5 whitespace-nowrap border-[1.5px] border-[#121224] bg-transparent hover:bg-[#121224]/5 text-[#121224] text-sm font-semibold rounded-xl transition-all"
               >
                 Volver a generar
               </button>
@@ -612,7 +612,7 @@ export default function Home() {
                   setSaveFeedback(null);
                   setIsSaveModalOpen(true);
                 }}
-                className="px-4 py-2.5 whitespace-nowrap border border-[#121224]/30 bg-white hover:bg-[#121224]/5 text-[#121224] text-sm font-semibold rounded-xl transition-all flex items-center gap-2 shadow-sm"
+                className="px-4 py-2.5 whitespace-nowrap border-[1.5px] border-[#121224] bg-transparent hover:bg-[#121224]/5 text-[#121224] text-sm font-semibold rounded-xl transition-all flex items-center gap-2"
               >
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3 3m0 0l-3-3m3 3V4" />
@@ -625,7 +625,7 @@ export default function Home() {
                   onClick={() => {
                     document.getElementById("history-section")?.scrollIntoView({ behavior: "smooth" });
                   }}
-                  className="px-4 py-2.5 whitespace-nowrap border border-[#121224]/20 bg-[#121224]/5 hover:bg-[#121224]/10 text-[#121224] text-sm font-semibold rounded-xl transition-all flex items-center gap-2"
+                  className="px-4 py-2.5 whitespace-nowrap border-[1.5px] border-[#121224] bg-transparent hover:bg-[#121224]/5 text-[#121224] text-sm font-semibold rounded-xl transition-all flex items-center gap-2"
                 >
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -638,7 +638,7 @@ export default function Home() {
                 onClick={() => {
                   document.getElementById("instructions-section")?.scrollIntoView({ behavior: "smooth" });
                 }}
-                className="px-4 py-2.5 whitespace-nowrap border border-[#121224]/20 bg-[#121224]/5 hover:bg-[#121224]/10 text-[#121224] text-sm font-semibold rounded-xl transition-all flex items-center gap-2"
+                className="px-4 py-2.5 whitespace-nowrap border-[1.5px] border-[#121224] bg-transparent hover:bg-[#121224]/5 text-[#121224] text-sm font-semibold rounded-xl transition-all flex items-center gap-2"
               >
                 <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -1712,7 +1712,7 @@ export default function Home() {
             <button
               type="button"
               onClick={() => setShowLoginModal(true)}
-              className="px-4 py-2 text-sm font-semibold text-[#121224] bg-white border border-[#121224]/20 rounded-xl hover:bg-[#121224]/5 transition-all"
+              className="px-4 py-2 text-sm font-semibold text-[#121224] bg-transparent border-[1.5px] border-[#121224] rounded-xl hover:bg-[#121224]/5 transition-all"
             >
               Iniciar sesión
             </button>
