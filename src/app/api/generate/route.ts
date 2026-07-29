@@ -108,7 +108,14 @@ export async function POST(req: Request) {
 
     // Initialize Gemini SDK
     const genAI = new GoogleGenerativeAI(apiKey);
-    const modelNames = ["gemini-3.5-flash", "gemini-3-flash", "gemini-3.1-flash-lite"];
+    // Orden por capacidad diaria disponible, no por tamaño del modelo:
+    // flash-lite tiene 500 requests/día contra los 20 de 3.5-flash, y responde
+    // en ~1s. La calidad con este prompt ya está probada: 3.5-flash agotó su
+    // cuota el 29/07 y todo lo generado después salió de flash-lite.
+    // Nota: "gemini-3-flash" devuelve 404 — el ID no es el correcto. El modelo
+    // existe en el proyecto (20/día sin usar), así que queda pendiente
+    // averiguar su identificador real. Va último para no costar latencia.
+    const modelNames = ["gemini-3.1-flash-lite", "gemini-3.5-flash", "gemini-2.5-flash", "gemini-3-flash"];
 
     // Create custom strict prompt
     const prompt = `
