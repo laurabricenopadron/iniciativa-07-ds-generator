@@ -673,7 +673,7 @@ export default function Home() {
                   {/* Button Preview — 3 variantes en línea, todas atadas a radius.button */}
                   <div className="space-y-2">
                     <span className="text-xs text-gray-400 font-medium block">Botón ({tokens.radius.button.$value})</span>
-                    <div className="flex flex-wrap items-center gap-3">
+                    <div className="flex items-stretch gap-3 w-full">
                       <button
                         type="button"
                         style={{
@@ -682,7 +682,7 @@ export default function Home() {
                           borderRadius: tokens.radius.button.$value,
                           fontFamily: tokens.typography.fontFamily.$value,
                         }}
-                        className="py-3 px-6 font-semibold shadow-sm hover:brightness-95 transition-all text-center text-sm"
+                        className="flex-1 py-3 px-6 font-semibold shadow-sm hover:brightness-95 transition-all text-center text-sm"
                       >
                         Primario
                       </button>
@@ -694,7 +694,7 @@ export default function Home() {
                           borderRadius: tokens.radius.button.$value,
                           fontFamily: tokens.typography.fontFamily.$value,
                         }}
-                        className="py-3 px-6 font-semibold shadow-sm hover:brightness-95 transition-all text-center text-sm"
+                        className="flex-1 py-3 px-6 font-semibold shadow-sm hover:brightness-95 transition-all text-center text-sm"
                       >
                         Secundario
                       </button>
@@ -707,7 +707,7 @@ export default function Home() {
                           borderRadius: tokens.radius.button.$value,
                           fontFamily: tokens.typography.fontFamily.$value,
                         }}
-                        className="py-3 px-6 font-semibold hover:brightness-95 transition-all text-center text-sm"
+                        className="flex-1 py-3 px-6 font-semibold hover:brightness-95 transition-all text-center text-sm"
                       >
                         Outline
                       </button>
