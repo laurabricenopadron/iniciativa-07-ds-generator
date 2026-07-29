@@ -119,6 +119,7 @@ export default function Home() {
   const [screen, setScreen] = useState<"input" | "loading" | "results" | "error">("input");
   const [errorMessage, setErrorMessage] = useState("");
   const [isMock, setIsMock] = useState(false);
+  const [rateLimited, setRateLimited] = useState<string[]>([]);
 
   // Form states
   const [activeTab, setActiveTab] = useState<"existing" | "new">("existing");
@@ -307,6 +308,7 @@ export default function Home() {
         setTokens(data.tokens);
         setContrastReport(data.contrastReport || null);
         setIsMock(!!data.isMock);
+        setRateLimited(Array.isArray(data.rateLimited) ? data.rateLimited : []);
         setScreen("results");
       } else {
         setErrorMessage(data.error || "Ocurrió un error al generar el sistema.");
@@ -547,6 +549,18 @@ export default function Home() {
               Tipografía: <b>{resultFontFamily}</b> &nbsp;|&nbsp; Preset: <b>{shapePreset.toUpperCase()}</b>
               {isMock && <> &nbsp;|&nbsp; <b style={{ color: "var(--ui-orange-txt)" }}>Modo local</b></>}
             </p>
+            {(isMock || rateLimited.length > 0) && (
+              <div className="notice">
+                <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={1.7} strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M10 2.8l7.2 12.6H2.8z" /><path d="M10 7.8v3.9M10 13.7v.6" />
+                </svg>
+                <span>
+                  {isMock
+                    ? "Este sistema lo generó el motor local, no la IA. Revisá la cuota de la API antes de mostrarlo."
+                    : `Cuota agotada en ${rateLimited.length === 1 ? "un modelo" : `${rateLimited.length} modelos`} (${rateLimited.join(", ")}). Se usó un modelo alternativo de la cadena.`}
+                </span>
+              </div>
+            )}
           </div>
           <div className="acts">
             <button type="button" className="pill" onClick={handleReset}>Volver a generar</button>

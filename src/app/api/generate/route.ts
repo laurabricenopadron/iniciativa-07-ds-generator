@@ -189,6 +189,11 @@ Responde única y exclusivamente con el JSON válido. No agregues texto explicat
 
     let responseText = "";
     let lastError: unknown = null;
+    let modelUsed: string | null = null;
+    // Modelos que devolvieron 429: la capa gratuita permite 20 requests por
+    // día y por modelo. Se informan al cliente para que el aviso sea visible
+    // en vez de degradar en silencio.
+    const rateLimited: string[] = [];
 
     for (const modelName of modelNames) {
       try {
@@ -203,10 +208,18 @@ Responde única y exclusivamente con el JSON válido. No agregues texto explicat
         responseText = result.response.text();
         if (responseText) {
           console.log(`Modelo exitoso: ${modelName}`);
+          modelUsed = modelName;
           break;
         }
       } catch (err: unknown) {
-        console.warn(`El modelo ${modelName} falló:`, err instanceof Error ? err.message : err);
+        const msg = err instanceof Error ? err.message : String(err);
+        const isQuota = msg.includes("429") || msg.includes("Too Many Requests") || msg.includes("quota");
+        if (isQuota) {
+          rateLimited.push(modelName);
+          console.warn(`CUOTA AGOTADA en ${modelName} — pasando al siguiente modelo.`);
+        } else {
+          console.warn(`El modelo ${modelName} falló:`, msg);
+        }
         lastError = err;
       }
     }
@@ -216,11 +229,14 @@ Responde única y exclusivamente con el JSON válido. No agregues texto explicat
     }
 
     let tokens;
+    let usedMock = false;
     try {
       tokens = JSON.parse(responseText.trim());
     } catch {
       console.error("Error parsing Gemini JSON response. Raw output:", responseText);
-      // fallback to mock tokens if parse fails to avoid breaking flow
+      // Se cae al generador local para no romper el flujo, pero se informa:
+      // antes esta rama devolvía isMock:false y el resultado parecía de IA.
+      usedMock = true;
       tokens = generateMockTokens(
         tipo,
         primaryColor,
@@ -232,7 +248,14 @@ Responde única y exclusivamente con el JSON válido. No agregues texto explicat
     }
 
     const { tokens: validatedTokens, contrastReport } = validateAndFixContrast(tokens);
-    return NextResponse.json({ success: true, tokens: validatedTokens, contrastReport, isMock: false });
+    return NextResponse.json({
+      success: true,
+      tokens: validatedTokens,
+      contrastReport,
+      isMock: usedMock,
+      modelUsed,
+      rateLimited,
+    });
   } catch (error: unknown) {
     console.error("Error in generate API route:", error);
     const errorMessage = error instanceof Error ? error.message : "Internal server error";
