@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Plus_Jakarta_Sans, Inter, Poppins, DM_Sans } from "next/font/google";
+import { Plus_Jakarta_Sans, Inter, Poppins, DM_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
@@ -26,6 +26,13 @@ const dmSans = DM_Sans({
   weight: ["400", "500", "700"],
 });
 
+// Mono del chrome: se usa en hex, medidas y metadatos de token.
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  variable: "--font-jetbrains-mono",
+  weight: ["400", "500"],
+});
+
 export const metadata: Metadata = {
   title: "Design Gen — Generador de Sistemas de Diseño con IA",
   description: "Genera automáticamente un sistema de diseño completo a partir de tu marca con reglas de accesibilidad WCAG AA y exportable a Figma.",
@@ -37,9 +44,9 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" className="h-full">
+    <html lang="es">
       <body
-        className={`${plusJakartaSans.variable} ${inter.variable} ${poppins.variable} ${dmSans.variable} font-sans text-[#1E1E1E] antialiased h-full`}
+        className={`${plusJakartaSans.variable} ${inter.variable} ${poppins.variable} ${dmSans.variable} ${jetbrainsMono.variable} antialiased`}
       >
         {children}
       </body>
