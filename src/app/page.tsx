@@ -670,9 +670,9 @@ export default function Home() {
                 {/* Embedded preview using the typography font class */}
                 <div className="space-y-8" style={{ fontFamily: resultFontFamily }}>
 
-                  {/* Button Preview */}
+                  {/* Button Preview — 3 variantes, todas atadas a radius.button */}
                   <div className="space-y-2">
-                    <span className="text-xs text-gray-400 font-medium block">Botón ({tokens.radius.button.$value})</span>
+                    <span className="text-xs text-gray-400 font-medium block">Botón · Primario ({tokens.radius.button.$value})</span>
                     <button
                       type="button"
                       style={{
@@ -684,6 +684,41 @@ export default function Home() {
                       className="w-full py-3.5 px-6 font-semibold shadow-sm hover:brightness-95 transition-all text-center text-sm"
                     >
                       Guardar cambios
+                    </button>
+                  </div>
+
+                  {/* Button Preview — Secundario */}
+                  <div className="space-y-2">
+                    <span className="text-xs text-gray-400 font-medium block">Botón · Secundario ({tokens.radius.button.$value})</span>
+                    <button
+                      type="button"
+                      style={{
+                        backgroundColor: tokens.color.secondary.$value,
+                        color: tokens.color["on-secondary"].$value,
+                        borderRadius: tokens.radius.button.$value,
+                        fontFamily: tokens.typography.fontFamily.$value,
+                      }}
+                      className="w-full py-3.5 px-6 font-semibold shadow-sm hover:brightness-95 transition-all text-center text-sm"
+                    >
+                      Acción secundaria
+                    </button>
+                  </div>
+
+                  {/* Button Preview — Outline */}
+                  <div className="space-y-2">
+                    <span className="text-xs text-gray-400 font-medium block">Botón · Outline ({tokens.radius.button.$value})</span>
+                    <button
+                      type="button"
+                      style={{
+                        backgroundColor: "transparent",
+                        color: tokens.color.primary.$value,
+                        border: `1.5px solid ${tokens.color.primary.$value}`,
+                        borderRadius: tokens.radius.button.$value,
+                        fontFamily: tokens.typography.fontFamily.$value,
+                      }}
+                      className="w-full py-3.5 px-6 font-semibold hover:brightness-95 transition-all text-center text-sm"
+                    >
+                      Cancelar
                     </button>
                   </div>
 
