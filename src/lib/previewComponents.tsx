@@ -25,6 +25,12 @@ const Check = () => (
   </svg>
 );
 
+const Chevron = () => (
+  <svg className="tk-dd-caret" viewBox="0 0 12 12">
+    <path d="M2.6 4.4l3.4 3.4 3.4-3.4" />
+  </svg>
+);
+
 export const PREVIEW_COMPONENTS: PreviewComponent[] = [
   {
     id: "button",
@@ -35,6 +41,7 @@ export const PREVIEW_COMPONENTS: PreviewComponent[] = [
         <button type="button" className="tk-btn">Primario</button>
         <button type="button" className="tk-btn is-sec">Secundario</button>
         <button type="button" className="tk-btn is-out">Outline</button>
+        <button type="button" className="tk-btn is-destr">Destructivo</button>
       </div>
     ),
   },
@@ -47,6 +54,36 @@ export const PREVIEW_COMPONENTS: PreviewComponent[] = [
     ),
   },
   {
+    id: "dropdown",
+    label: "Dropdown",
+    radiusKey: "input",
+    render: () => (
+      <div className="tk-dds">
+        <div className="tk-dd">
+          <span className="tk-dd-lbl">Dropdown</span>
+          <button type="button" className="tk-dd-field">
+            <span>Figma</span>
+            <Chevron />
+          </button>
+        </div>
+        <div className="tk-dd is-open">
+          <span className="tk-dd-lbl">Dropdown</span>
+          <button type="button" className="tk-dd-field is-open">
+            <span>Figma</span>
+            <Chevron />
+          </button>
+          <div className="tk-dd-menu">
+            <span className="tk-dd-opt">Framer</span>
+            <span className="tk-dd-opt">Sketch</span>
+            <span className="tk-dd-opt">InVision Studio</span>
+            <span className="tk-dd-opt is-sel">Figma</span>
+            <span className="tk-dd-opt">Adobe XD</span>
+          </div>
+        </div>
+      </div>
+    ),
+  },
+  {
     id: "card",
     label: "Card",
     radiusKey: "card",
@@ -54,6 +91,43 @@ export const PREVIEW_COMPONENTS: PreviewComponent[] = [
       <div className="tk-card">
         <h4>Título de la Tarjeta</h4>
         <p>Este componente se renderiza dinámicamente aplicando las propiedades y tokens derivados por la inteligencia artificial.</p>
+      </div>
+    ),
+  },
+  {
+    id: "media-card",
+    label: "Media Card",
+    radiusKey: "card",
+    render: () => (
+      <div className="tk-mc">
+        <div className="tk-mc-media" />
+        <div className="tk-mc-text">
+          <h4>Rediseño del portal</h4>
+          <span className="sub">Fase de exploración</span>
+          <p>Tres tableros de referencia listos para revisión de stakeholders antes del corte de sprint.</p>
+        </div>
+        <div className="tk-mc-acts">
+          <button type="button" className="tk-btn is-sec">Secundario</button>
+          <button type="button" className="tk-btn">Primario</button>
+        </div>
+      </div>
+    ),
+  },
+  {
+    id: "modal",
+    label: "Modal",
+    radiusKey: "card",
+    render: () => (
+      <div className="tk-modal">
+        <svg className="tk-modal-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={1.6}>
+          <path d="M10 2.6l7.4 13H2.6z" /><path d="M10 7.6v4M10 13.6v.6" />
+        </svg>
+        <h4>Eliminar cuenta</h4>
+        <p>Vas a eliminar tu cuenta &quot;Principal&quot;. Esta acción no se puede deshacer.</p>
+        <div className="tk-btns">
+          <button type="button" className="tk-btn is-out">No, mantenerla</button>
+          <button type="button" className="tk-btn is-destr">Sí, eliminar</button>
+        </div>
       </div>
     ),
   },
@@ -244,34 +318,82 @@ export const WebsitePreview = () => (
       </div>
     </div>
 
-    <div className="mock-cards">
-      <div className="mock-card">
-        <div className="mock-card-top">
-          <span className="mock-ico" />
-          <span className="mock-badge">Activo</span>
-        </div>
-        <b>Rediseño del portal</b>
-        <span>12 de 18 tareas completas</span>
-        <div className="mock-bar"><i style={{ width: "67%" }} /></div>
+    <div className="mock-section">
+      <div className="mock-section-head">
+        <span className="mock-section-title">Tus proyectos</span>
+        <button type="button" className="tk-dd-field mock-dd">
+          <span>Ordenar: Recientes</span>
+          <Chevron />
+        </button>
       </div>
-
-      <div className="mock-card">
-        <div className="mock-card-top">
-          <span className="mock-ico" />
-          <span className="mock-badge warn">En pausa</span>
+      <div className="mock-cards">
+        <div className="mock-card">
+          <div className="mock-card-top">
+            <span className="mock-ico" />
+            <span className="mock-badge">Activo</span>
+          </div>
+          <b>Rediseño del portal</b>
+          <span>12 de 18 tareas completas</span>
+          <div className="mock-bar"><i style={{ width: "67%" }} /></div>
         </div>
-        <b>Migración de datos</b>
-        <span>Retomar el 12 de agosto</span>
-        <div className="mock-bar"><i style={{ width: "30%", background: "var(--tk-warning)" }} /></div>
+
+        <div className="mock-card">
+          <div className="mock-card-top">
+            <span className="mock-ico" />
+            <span className="mock-badge warn">En pausa</span>
+          </div>
+          <b>Migración de datos</b>
+          <span>Retomar el 12 de agosto</span>
+          <div className="mock-bar"><i style={{ width: "30%", background: "var(--tk-warning)" }} /></div>
+          <button type="button" className="mock-btn is-destr mock-card-action">Eliminar proyecto</button>
+        </div>
+
+        <div className="mock-card">
+          <b>Equipo</b>
+          <span>4 personas asignadas</span>
+          <div className="mock-avs">
+            <i className="a1">LP</i><i className="a2">AB</i><i className="a3">CD</i><i className="a4">+2</i>
+          </div>
+          <span className="mock-chip">Diseño UX</span>
+        </div>
       </div>
+    </div>
 
-      <div className="mock-card">
-        <b>Equipo</b>
-        <span>4 personas asignadas</span>
-        <div className="mock-avs">
-          <i className="a1">LP</i><i className="a2">AB</i><i className="a3">CD</i><i className="a4">+2</i>
+    <div className="mock-section is-example">
+      <div className="mock-section-head">
+        <span className="mock-section-title">Modal · Confirmación destructiva</span>
+      </div>
+      <p className="mock-section-hint">Así se ve la confirmación al eliminar un proyecto.</p>
+      <div className="mock-modal-demo">
+        <div className="tk-modal">
+          <svg className="tk-modal-ic" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth={1.6}>
+            <path d="M10 2.6l7.4 13H2.6z" /><path d="M10 7.6v4M10 13.6v.6" />
+          </svg>
+          <h4>Eliminar proyecto</h4>
+          <p>Vas a eliminar &quot;Migración de datos&quot;. No se puede deshacer.</p>
+          <div className="tk-btns">
+            <button type="button" className="tk-btn is-out">Cancelar</button>
+            <button type="button" className="tk-btn is-destr">Eliminar</button>
+          </div>
         </div>
-        <span className="mock-chip">Diseño UX</span>
+      </div>
+    </div>
+
+    <div className="mock-section">
+      <div className="mock-section-head">
+        <span className="mock-section-title">Actualización destacada</span>
+      </div>
+      <div className="tk-mc">
+        <div className="tk-mc-media" />
+        <div className="tk-mc-text">
+          <h4>Nueva versión del sistema</h4>
+          <span className="sub">Notas de la versión 2.4</span>
+          <p>Roles de color actualizados y nuevos componentes listos para producción.</p>
+        </div>
+        <div className="tk-mc-acts">
+          <button type="button" className="tk-btn is-sec">Ver cambios</button>
+          <button type="button" className="tk-btn">Actualizar ahora</button>
+        </div>
       </div>
     </div>
 

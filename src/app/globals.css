@@ -387,14 +387,15 @@ input.dot:focus-visible { outline: 2px solid var(--ui-ink); outline-offset: 3px;
   background: var(--ui-soft); padding: 4px 7px; border-radius: 5px;
 }
 
-.tk-btns { display: flex; gap: 10px; width: 100%; }
+.tk-btns { display: flex; gap: 10px; width: 100%; flex-wrap: wrap; }
 .tk-btn {
-  flex: 1; border: 1.5px solid transparent; cursor: pointer; padding: 13px 16px; text-align: center;
+  flex: 1 1 calc(50% - 5px); border: 1.5px solid transparent; cursor: pointer; padding: 13px 16px; text-align: center;
   background: var(--tk-primary); color: var(--tk-on-primary);
   border-radius: var(--tk-r-button); font: 600 14px/1 var(--tk-font), sans-serif;
 }
 .tk-btn.is-sec { background: var(--tk-secondary); color: var(--tk-on-secondary); }
 .tk-btn.is-out { background: transparent; color: var(--tk-primary); border-color: var(--tk-primary); }
+.tk-btn.is-destr { background: var(--tk-error); color: var(--tk-surface); }
 .tk-input {
   width: 100%; padding: 14px 16px; font: 400 15px/1 var(--tk-font), sans-serif;
   color: var(--tk-on-surface); background: var(--tk-surface);
@@ -476,6 +477,40 @@ input.dot:focus-visible { outline: 2px solid var(--ui-ink); outline-offset: 3px;
 .tk-skel .av { width: 46px; height: 46px; border-radius: 50%; background: var(--tk-gray-200); flex: 0 0 auto; }
 .tk-skel .ln { height: 11px; border-radius: 999px; background: var(--tk-gray-200); }
 .tk-skel .stackl { flex: 1; display: flex; flex-direction: column; gap: 9px; }
+
+.tk-mc { border: 1px solid var(--tk-gray-200); border-radius: var(--tk-r-card); padding: 18px; display: flex; flex-direction: column; gap: 14px; background: var(--tk-surface); }
+.tk-mc-media { height: 140px; border-radius: var(--tk-r-card); background: var(--tk-gray-200); }
+.tk-mc-text { display: flex; flex-direction: column; gap: 4px; }
+.tk-mc-text h4 { margin: 0; font: 700 20px/1.25 var(--tk-font), sans-serif; color: var(--tk-on-surface); }
+.tk-mc-text .sub { font: 600 14px/1.3 var(--tk-font), sans-serif; color: var(--tk-gray-500); }
+.tk-mc-text p { margin: 4px 0 0; font: 400 14.5px/1.55 var(--tk-font), sans-serif; color: var(--tk-gray-500); }
+.tk-mc-acts { display: flex; gap: 10px; margin-top: 4px; }
+.tk-mc-acts .tk-btn { flex: 0 0 auto; padding: 12px 22px; }
+
+.tk-modal { border: 1px solid var(--tk-gray-200); border-radius: var(--tk-r-card); background: var(--tk-surface); padding: 26px 22px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center; }
+.tk-modal-ic { width: 30px; height: 30px; color: var(--tk-error); }
+.tk-modal h4 { margin: 0; font: 700 19px/1.3 var(--tk-font), sans-serif; color: var(--tk-on-surface); }
+.tk-modal p { margin: 0; font: 400 14px/1.5 var(--tk-font), sans-serif; color: var(--tk-gray-500); }
+.tk-modal .tk-btns { margin-top: 6px; }
+
+.tk-dds { display: flex; flex-direction: column; gap: 18px; }
+.tk-dd { display: flex; flex-direction: column; gap: 6px; }
+.tk-dd-lbl { font: 500 13px/1 var(--tk-font), sans-serif; color: var(--tk-gray-500); }
+.tk-dd-field {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; width: 100%;
+  background: var(--tk-surface); border: 1px solid var(--tk-gray-300); border-radius: var(--tk-r-input);
+  padding: 10px 12px; font: 400 15px/1 var(--tk-font), sans-serif; color: var(--tk-on-surface); cursor: default;
+}
+.tk-dd-field.is-open { border-color: var(--tk-primary); }
+.tk-dd-caret { width: 12px; height: 12px; stroke: var(--tk-gray-500); fill: none; stroke-width: 1.6; flex: 0 0 auto; transition: transform .16s ease; }
+.tk-dd.is-open .tk-dd-caret { transform: rotate(180deg); }
+.tk-dd-menu {
+  display: flex; flex-direction: column; gap: 2px; background: var(--tk-surface);
+  border: 1px solid var(--tk-gray-300); border-radius: var(--tk-r-input); padding: 6px;
+  box-shadow: 0 4px 10px -4px rgba(0, 0, 0, .18);
+}
+.tk-dd-opt { display: block; padding: 8px 10px; border-radius: var(--tk-r-input); font: 400 15px/1 var(--tk-font), sans-serif; color: var(--tk-on-surface); text-align: left; }
+.tk-dd-opt.is-sel { background: var(--tk-primary-container); }
 
 /* ── paleta ───────────────────────────────────── */
 .pal { display: grid; grid-template-columns: repeat(5, 1fr); gap: 14px; }
@@ -617,61 +652,74 @@ footer p { margin: 0; font-size: 11.5px; color: var(--ui-dim); }
   overflow: hidden; background: var(--tk-surface); font-family: var(--tk-font), sans-serif;
 }
 .mock-nav {
-  display: flex; align-items: center; gap: 18px; padding: 13px 16px;
+  display: flex; align-items: center; gap: 20px; padding: 16px 24px;
   border-bottom: 1px solid var(--tk-gray-200);
 }
-.mock-logo { font: 800 15px/1 var(--tk-font), sans-serif; color: var(--tk-primary); letter-spacing: -.02em; }
-.mock-links { display: flex; gap: 16px; align-self: stretch; align-items: center; }
+.mock-logo { font: 800 16px/1 var(--tk-font), sans-serif; color: var(--tk-primary); letter-spacing: -.02em; }
+.mock-links { display: flex; gap: 20px; align-self: stretch; align-items: center; }
 .mock-links span {
-  font: 500 12px/1 var(--tk-font), sans-serif; color: var(--tk-gray-500);
+  font: 500 13px/1 var(--tk-font), sans-serif; color: var(--tk-gray-500);
   border-bottom: 2px solid transparent; padding-bottom: 3px;
 }
 .mock-links span.on { color: var(--tk-primary); font-weight: 700; border-bottom-color: var(--tk-primary); }
 .mock-btn {
   margin-left: auto; border: 1.5px solid transparent; cursor: pointer;
   background: var(--tk-primary); color: var(--tk-on-primary);
-  border-radius: var(--tk-r-button); padding: 9px 15px;
-  font: 600 12.5px/1 var(--tk-font), sans-serif; white-space: nowrap;
+  border-radius: var(--tk-r-button); padding: 10px 18px;
+  font: 600 13px/1 var(--tk-font), sans-serif; white-space: nowrap;
 }
 .mock-btn.is-out { background: transparent; color: var(--tk-primary); border-color: var(--tk-primary); }
+.mock-btn.is-destr { background: var(--tk-error); color: var(--tk-surface); }
 .mock-cta .mock-btn { margin-left: 0; }
+.mock-card-action { margin: 6px 0 0; align-self: flex-start; }
+.mock-nav .mock-btn { margin-left: 16px; }
 
-.mock-hero { padding: 26px 20px 22px; background: var(--tk-gray-100); }
+.mock-hero { padding: 40px 24px; background: var(--tk-gray-100); }
 .mock-eyebrow {
   display: inline-block; background: var(--tk-primary-container); color: var(--tk-primary);
-  border-radius: var(--tk-r-badge); padding: 5px 11px; margin-bottom: 12px;
-  font: 700 10px/1 var(--tk-font), sans-serif; letter-spacing: .1em; text-transform: uppercase;
+  border-radius: var(--tk-r-badge); padding: 6px 13px; margin-bottom: 16px;
+  font: 700 11px/1 var(--tk-font), sans-serif; letter-spacing: .1em; text-transform: uppercase;
 }
 .mock-hero h4 {
-  margin: 0 0 8px; color: var(--tk-on-surface);
-  font: 700 22px/1.2 var(--tk-font), sans-serif; letter-spacing: -.03em;
+  margin: 0 0 10px; color: var(--tk-on-surface);
+  font: 700 28px/1.2 var(--tk-font), sans-serif; letter-spacing: -.03em;
 }
-.mock-hero p { margin: 0 0 16px; color: var(--tk-gray-500); font: 400 13.5px/1.55 var(--tk-font), sans-serif; max-width: 42ch; }
-.mock-cta { display: flex; gap: 9px; flex-wrap: wrap; }
+.mock-hero p { margin: 0 0 22px; color: var(--tk-gray-500); font: 400 14.5px/1.6 var(--tk-font), sans-serif; max-width: 46ch; }
+.mock-cta { display: flex; gap: 12px; flex-wrap: wrap; }
 
-.mock-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 16px; }
+/* ── secciones: mismo padding horizontal (24px) y hairline entre bloques ── */
+.mock-section { padding: 28px 24px; border-top: 1px solid var(--tk-gray-200); }
+.mock-section-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 18px; }
+.mock-section-title { font: 700 15px/1 var(--tk-font), sans-serif; color: var(--tk-on-surface); }
+.mock-section-hint { margin: -10px 0 18px; font: 400 13px/1.55 var(--tk-font), sans-serif; color: var(--tk-gray-500); max-width: 52ch; }
+.mock-section.is-example { background: var(--tk-gray-100); }
+.mock-dd { width: auto; padding: 9px 14px; font: 500 13px/1 var(--tk-font), sans-serif; gap: 10px; }
+.mock-modal-demo { display: flex; justify-content: center; }
+.mock-modal-demo .tk-modal { width: 100%; max-width: 320px; }
+
+.mock-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .mock-card {
   background: var(--tk-surface); border: 1px solid var(--tk-gray-200);
-  border-radius: var(--tk-r-card); padding: 14px;
-  display: flex; flex-direction: column; gap: 7px;
+  border-radius: var(--tk-r-card); padding: 18px;
+  display: flex; flex-direction: column; gap: 10px;
 }
-.mock-ico { width: 26px; height: 26px; border-radius: var(--tk-r-button); background: var(--tk-primary-container); }
-.mock-card b { font: 700 13px/1.2 var(--tk-font), sans-serif; color: var(--tk-on-surface); }
-.mock-card > span { font: 400 11.5px/1.45 var(--tk-font), sans-serif; color: var(--tk-gray-500); }
+.mock-ico { width: 28px; height: 28px; border-radius: var(--tk-r-button); background: var(--tk-primary-container); }
+.mock-card b { font: 700 14px/1.3 var(--tk-font), sans-serif; color: var(--tk-on-surface); }
+.mock-card > span { font: 400 12.5px/1.5 var(--tk-font), sans-serif; color: var(--tk-gray-500); }
 .mock-card-top { display: flex; align-items: center; }
 .mock-badge {
-  margin-left: auto; border-radius: var(--tk-r-badge); padding: 4px 9px;
+  margin-left: auto; border-radius: var(--tk-r-badge); padding: 5px 10px;
   background: var(--tk-primary-container); color: var(--tk-primary);
-  font: 700 9.5px/1 var(--tk-font), sans-serif; text-transform: uppercase; letter-spacing: .06em;
+  font: 700 10px/1 var(--tk-font), sans-serif; text-transform: uppercase; letter-spacing: .06em; white-space: nowrap;
 }
 .mock-badge.warn { background: var(--tk-wash-warning); color: var(--tk-on-wash-warning); }
-.mock-bar { height: 6px; border-radius: 999px; background: var(--tk-gray-200); overflow: hidden; margin-top: 2px; }
+.mock-bar { height: 6px; border-radius: 999px; background: var(--tk-gray-200); overflow: hidden; margin-top: 4px; }
 .mock-bar i { display: block; height: 100%; border-radius: 999px; background: var(--tk-primary); }
-.mock-avs { display: flex; margin-top: 2px; }
+.mock-avs { display: flex; margin-top: 4px; }
 .mock-avs i {
-  width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center;
-  font: 700 9px/1 var(--tk-font), sans-serif; font-style: normal;
-  border: 2px solid var(--tk-surface); margin-left: -7px;
+  width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+  font: 700 10px/1 var(--tk-font), sans-serif; font-style: normal;
+  border: 2px solid var(--tk-surface); margin-left: -8px;
 }
 .mock-avs i:first-child { margin-left: 0; }
 .mock-avs .a1 { background: var(--tk-primary); color: var(--tk-on-primary); }
@@ -679,27 +727,26 @@ footer p { margin: 0; font-size: 11.5px; color: var(--ui-dim); }
 .mock-avs .a3 { background: var(--tk-primary-container); color: var(--tk-primary); }
 .mock-avs .a4 { background: var(--tk-gray-200); color: var(--tk-gray-500); }
 .mock-chip {
-  align-self: flex-start; border-radius: var(--tk-r-badge); padding: 5px 11px;
+  align-self: flex-start; border-radius: var(--tk-r-badge); padding: 6px 12px; margin-top: 2px;
   background: var(--tk-wash-secondary); color: var(--tk-on-wash-secondary);
-  font: 600 10.5px/1 var(--tk-font), sans-serif;
+  font: 600 11px/1 var(--tk-font), sans-serif;
 }
 .mock-av {
-  width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center;
+  width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
   background: var(--tk-secondary); color: var(--tk-on-secondary);
-  font: 700 10px/1 var(--tk-font), sans-serif; margin-left: auto;
+  font: 700 11px/1 var(--tk-font), sans-serif; margin-left: auto;
 }
-.mock-nav .mock-btn { margin-left: 10px; }
 
 .mock-foot {
-  display: flex; align-items: center; padding: 12px 16px;
+  display: flex; align-items: center; padding: 16px 24px;
   border-top: 1px solid var(--tk-gray-200);
-  font: 400 11px/1 var(--tk-font), sans-serif; color: var(--tk-gray-400);
+  font: 400 11.5px/1 var(--tk-font), sans-serif; color: var(--tk-gray-400);
 }
-.mock-dots { margin-left: auto; display: flex; gap: 5px; }
+.mock-dots { margin-left: auto; display: flex; gap: 6px; }
 .mock-dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--tk-gray-300); display: block; }
 .mock-dots i:first-child { background: var(--tk-primary); }
 
-@media (max-width: 520px) { .mock-cards { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .mock-cards { grid-template-columns: 1fr; } }
 
 /* ── aviso de cuota / modo local ──
    Aparece en la cabecera de resultado cuando la IA no generó el sistema o
