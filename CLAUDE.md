@@ -11,6 +11,10 @@ tokens for import into Figma via the "Design Tokens Manager" plugin. See [README
 pitch and [Bitacora_Implementacion_Figma_Template.md](Bitacora_Implementacion_Figma_Template.md) for the
 Figma-side integration log (token naming conventions, plugin behavior quirks).
 
+> **Read [`../CLAUDE.md`](../CLAUDE.md) first.** It covers the whole project — the app, the Figma
+> template it feeds, the Demo Day deck, active constraints, and the app↔Figma divergences. This
+> file is only the code-level detail.
+
 ## Commands
 
 ```bash
@@ -22,6 +26,14 @@ npm run lint    # next lint
 
 There is no test suite configured in this repo.
 
+> **`npm` is frozen — do not run `npm install`, `npm update` or `npm audit fix`.** See
+> [`../CLAUDE.md`](../CLAUDE.md) §2 for why (Shai-Hulud supply-chain incident, Aug 2026). The
+> protection *is* the fact that nothing has been installed since before the incident window.
+
+> **Never run `npm run build` while the dev server is running.** Both write to `.next/` and
+> collide; the symptom is a `MODULE_NOT_FOUND` that looks like a CSS failure but isn't. Recovery:
+> kill the dev server, `rm -rf .next`, restart.
+
 ### Environment variables (`.env.local`)
 
 - `GEMINI_API_KEY` — Google Generative AI key. If unset, [route.ts](src/app/api/generate/route.ts) silently
@@ -32,11 +44,33 @@ There is no test suite configured in this repo.
 
 ## Architecture
 
-This is a single-page Next.js 14 App Router application. Almost all UI/state lives in one file:
-[src/app/page.tsx](src/app/page.tsx) (~1900 lines) — a single `Home` component driving a 4-screen state machine
+This is a single-page Next.js 14 App Router application. Most UI/state lives in one file:
+[src/app/page.tsx](src/app/page.tsx) (~1000 lines) — a single `Home` component driving a 4-screen state machine
 (`screen: "input" | "loading" | "results" | "error"`) with no client-side routing between screens. When making
 changes here, search for the relevant `useState`/`handle*` function rather than assuming a component
 decomposition exists.
+
+**Edit `page.tsx` by line index, not by text match.** It has repeated markup patterns; text-based replacements
+have broken the JSX twice. Run `npx tsc --noEmit` after editing.
+
+### The two CSS variable layers (most important rule in the codebase)
+
+[globals.css](src/app/globals.css) defines two independent sets of custom properties:
+
+- `--ui-*` — the app's own chrome. Static, never changes.
+- `--tk-*` — the **generated tokens**, injected at runtime from state on every generation.
+
+The preview may read **only** `--tk-*`. If a preview component reads a `--ui-*` or a literal hex, it stops
+re-theming and the product silently lies about what it produced.
+
+Two files enforce this split:
+
+- [src/lib/previewComponents.tsx](src/lib/previewComponents.tsx) — the 16 preview components as a single
+  `PREVIEW_COMPONENTS` array plus `WebsitePreview`. Adding a component to the preview means adding an entry
+  here; there is no repeated markup in the page.
+- [src/lib/derive.ts](src/lib/derive.ts) — **display-only** derivations (alert washes, their readable text
+  colors, alert borders) and `deriveDisplay()`, the single state→CSS bridge that produces the `--tk-*` map.
+  Nothing computed here is a system token and **nothing here reaches the exported JSON**.
 
 ### Generation pipeline
 
@@ -47,14 +81,25 @@ decomposition exists.
    (`$value`/`$type` keys) with fixed rules: derived color roles, fixed semantic colors (success/warning/error
    are hardcoded hex, never generated), and a fixed radius mapping per `shapePreset` (also duplicated as
    `SHAPE_PRESETS` in the mock generator — keep both in sync if the preset mapping ever changes).
-4. It tries multiple Gemini model names in order (`gemini-3.5-flash`, `gemini-3-flash`, `gemini-3.1-flash-lite`),
-   falling back to the next on failure, and falls back to `generateMockTokens` if all models fail or the JSON
-   response fails to parse.
+4. It tries Gemini model names in order — `gemini-3.1-flash-lite`, `gemini-3.5-flash`, `gemini-2.5-flash`,
+   `gemini-3-flash` — falling back to the next on failure. **The order is by daily quota, not model size:**
+   the free tier allows 20 requests/day per model except flash-lite, which allows 500. Putting flash-lite first
+   cut latency from ~18s to ~2.3s. Note `gemini-3-flash` returns 404 (wrong identifier — finding the real one is
+   backlog); it sits last so it costs no latency. Models that return 429 are collected in `rateLimited` and
+   reported to the client instead of degrading silently.
+   If all models fail or the JSON fails to parse, it falls back to `generateMockTokens` **and sets
+   `isMock: true`** — an earlier version hardcoded `isMock: false` on the parse-failure path, so mock output was
+   presented as real AI output. Keep that honest.
 5. Every path (real or mock) is passed through `validateAndFixContrast` in
-   [colorUtils.ts](src/app/api/generate/colorUtils.ts), which recomputes WCAG contrast ratios for the
-   primary/secondary/surface text-background pairs server-side and *overwrites* colors that fail 4.5:1 — first
-   trying pure white/black text, then iteratively darkening the background — regardless of what the model
-   returned. This is the actual source of truth for AA compliance, not the prompt.
+   [colorUtils.ts](src/app/api/generate/colorUtils.ts), which recomputes WCAG contrast ratios server-side for the
+   primary/secondary/surface text-background pairs, regardless of what the model returned. This — not the prompt —
+   is the actual source of truth for AA compliance.
+
+   **What it actually changes: the text colour, never the brand colour.** For each failing pair it tries white
+   text, then black text, and keeps whichever passes. There is a third branch that would darken the background if
+   both failed, but it is **dead code**: brute-forced against 140,608 colours, no background exists where white
+   and black both fail 4.5:1 (worst case `#4b7d87` at 4.58:1). Don't describe this function as "it corrects the
+   colour" — it doesn't, and the demo script depends on that distinction.
 6. The results screen renders live previews and offers JSON export (`handleExportJSON`, browser-side
    `Blob`/anchor download of the raw token JSON) and Figma-plugin-compatible token naming.
 
